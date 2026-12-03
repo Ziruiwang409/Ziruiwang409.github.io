@@ -103,7 +103,7 @@ img { max-width: 100%; height: auto; display: block; }
 
 strong { color: var(--ink); }
 
-.page { max-width: 1040px; margin: 0 auto; padding: 36px 20px 28px; }
+.page { max-width: 1140px; margin: 0 auto; padding: 36px 20px 28px; }
 
 section { margin-bottom: 34px; }
 
@@ -132,7 +132,23 @@ section { margin-bottom: 34px; }
 }
 .name { margin: 0 0 12px; font-size: 34px; font-weight: 700; line-height: 1.2; color: var(--ink); }
 .profile-text p { margin: 0 0 12px; }
-.contact { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0 !important; }
+/* Row of icon-only profile links. Every link is the same 40px box and every
+   glyph the same font size, so the icons line up whatever their shape. */
+.social { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0 -8px !important; }
+.social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--ink);
+  font-size: 24px;
+  line-height: 1;
+  transition: color .15s ease, background .15s ease, transform .15s ease;
+}
+.social a i { display: block; width: 1em; text-align: center; font-size: inherit; line-height: 1; }
+.social a:hover, .social a:focus { color: var(--accent); background: var(--accent-soft); transform: translateY(-2px); }
 /* Round portrait in a circular frame: white ring, thin outline, soft shadow */
 .profile-photo {
   display: block;
@@ -145,30 +161,11 @@ section { margin-bottom: 34px; }
 .profile-photo img { width: 100%; height: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 50%; transition: transform .4s ease; }
 .profile-photo:hover img { transform: scale(1.04); }
 
-/* Round link buttons (contact row) */
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 15px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: #fff;
-  color: var(--ink);
-  font-weight: 700;
-  font-size: 14px;
-  transition: background .15s ease, color .15s ease, border-color .15s ease;
-}
-.chip:hover, .chip:focus { background: var(--ink); border-color: var(--ink); color: #fff; }
-/* Small icon inside a chip; it takes the chip's text colour */
-.icon { flex: none; width: 15px; height: 15px; fill: currentColor; }
-.icon-line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-
 /* ---------- Publication cards ---------- */
 .pub {
   display: grid;
-  grid-template-columns: 280px minmax(0, 1fr);
-  gap: 24px;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 26px;
   align-items: center;
   padding: 18px;
   margin-bottom: 16px;
@@ -248,14 +245,14 @@ section { margin-bottom: 34px; }
   .profile { grid-template-columns: 1fr; padding: 24px 20px; gap: 18px; }
   .profile-photo { order: -1; width: 150px; margin: 0 auto; }
   .name { text-align: center; }
-  .contact { justify-content: center; }
+  .social { justify-content: center; margin-left: 0 !important; }
   .pub { grid-template-columns: 1fr; gap: 14px; padding: 14px; }
   .teaching li { flex-direction: column; gap: 2px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .pub, .pub-thumb img, .profile-photo img, .pill { transition: none; }
-  .pub:hover, .pub:focus-within, .pill:hover { transform: none; }
+  .pub, .pub-thumb img, .profile-photo img, .pill, .social a { transition: none; }
+  .pub:hover, .pub:focus-within, .pill:hover, .social a:hover { transform: none; }
   .pub:hover .pub-thumb img, .profile-photo:hover img { transform: none; }
 }
